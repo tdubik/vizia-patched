@@ -15,7 +15,7 @@ impl PickList {
         list_lens: L1,
         selected: L2,
         show_handle: bool,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         L1: Lens<Target = Vec<T>>,
         T: 'static + Data + ToStringLocalized,

@@ -16,3 +16,7 @@ selectors = { version = "0.23.0", path = "./selectors" }
 morphorm = "0.6.4"
 smallvec = "1.0"
 bitflags = "2.1.0"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(feature, values("serde"))']

@@ -99,7 +99,7 @@ impl Label {
     /// #
     /// Label::new(cx, "Text");
     /// ```
-    pub fn new<T>(cx: &mut Context, text: impl Res<T> + Clone) -> Handle<Self>
+    pub fn new<T>(cx: &mut Context, text: impl Res<T> + Clone) -> Handle<'_, Self>
     where
         T: ToStringLocalized,
     {
@@ -192,7 +192,7 @@ impl Icon {
     /// #
     /// Label::new(cx, "Text");
     /// ```
-    pub fn new<T>(cx: &mut Context, icon_code: impl Res<T> + Clone) -> Handle<Self>
+    pub fn new<T>(cx: &mut Context, icon_code: impl Res<T> + Clone) -> Handle<'_, Self>
     where
         T: ToStringLocalized,
     {

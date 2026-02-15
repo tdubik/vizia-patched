@@ -108,7 +108,7 @@ where
     /// #
     /// Textbox::new(cx, AppData::text);
     /// ```
-    pub fn new(cx: &mut Context, lens: L) -> Handle<Self> {
+    pub fn new(cx: &mut Context, lens: L) -> Handle<'_, Self> {
         Self::new_core(cx, lens, TextboxKind::SingleLine)
     }
 
@@ -135,7 +135,7 @@ where
     /// #
     /// Textbox::new_multiline(cx, AppData::text, true);
     /// ```
-    pub fn new_multiline(cx: &mut Context, lens: L, wrap: bool) -> Handle<Self> {
+    pub fn new_multiline(cx: &mut Context, lens: L, wrap: bool) -> Handle<'_, Self> {
         Self::new_core(
             cx,
             lens,
@@ -143,7 +143,7 @@ where
         )
     }
 
-    fn new_core(cx: &mut Context, lens: L, kind: TextboxKind) -> Handle<Self> {
+    fn new_core(cx: &mut Context, lens: L, kind: TextboxKind) -> Handle<'_, Self> {
         let caret_timer = cx.environment().caret_timer;
 
         Self {

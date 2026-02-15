@@ -35,7 +35,7 @@ impl<L: Lens<Target = f32>> Knob<L> {
         normalized_default: impl Res<f32>,
         lens: L,
         centered: bool,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self {
             lens,
             default_normal: normalized_default.get_val(cx),
@@ -223,7 +223,7 @@ impl ArcTrack {
         angle_start: f32,
         angle_end: f32,
         mode: KnobMode,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self {
             // angle_start: -150.0,
             // angle_end: 150.0,
@@ -362,7 +362,7 @@ impl Ticks {
         tick_width: Units,
         arc_len: f32,
         mode: KnobMode,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self {
             // angle_start: -150.0,
             // angle_end: 150.0,
@@ -448,7 +448,7 @@ impl TickKnob {
         arc_len: f32,
         // steps: u32,
         mode: KnobMode,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self {
             // angle_start: -150.0,
             // angle_end: 150.0,

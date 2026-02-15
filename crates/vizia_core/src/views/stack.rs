@@ -8,7 +8,7 @@ use crate::prelude::*;
 pub struct VStack {}
 
 impl VStack {
-    pub fn new<F>(cx: &mut Context, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, content: F) -> Handle<'_, Self>
     where
         F: FnOnce(&mut Context),
     {
@@ -30,7 +30,7 @@ impl View for VStack {
 pub struct HStack {}
 
 impl HStack {
-    pub fn new<F>(cx: &mut Context, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, content: F) -> Handle<'_, Self>
     where
         F: FnOnce(&mut Context),
     {
@@ -53,7 +53,7 @@ impl View for HStack {
 pub struct ZStack {}
 
 impl ZStack {
-    pub fn new<F>(cx: &mut Context, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, content: F) -> Handle<'_, Self>
     where
         F: FnOnce(&mut Context),
     {

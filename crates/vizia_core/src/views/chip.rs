@@ -8,7 +8,7 @@ pub struct Chip {
 }
 
 impl Chip {
-    pub fn new<T>(cx: &mut Context, text: impl Res<T> + Clone) -> Handle<Self>
+    pub fn new<T>(cx: &mut Context, text: impl Res<T> + Clone) -> Handle<'_, Self>
     where
         T: ToStringLocalized,
     {

@@ -29,7 +29,7 @@ pub enum TimepickerEvent {
 }
 
 impl Timepicker {
-    pub fn new<L, T>(cx: &mut Context, lens: L) -> Handle<Self>
+    pub fn new<L, T>(cx: &mut Context, lens: L) -> Handle<'_, Self>
     where
         L: Lens<Target = T>,
         T: Timelike + Data + Copy,
@@ -102,7 +102,7 @@ where
     L: Lens<Target = T>,
     T: Timelike + Data,
 {
-    pub fn new(cx: &mut Context, lens: L) -> Handle<Self> {
+    pub fn new(cx: &mut Context, lens: L) -> Handle<'_, Self> {
         Self { lens, p: PhantomData, on_change: None }
             .build(cx, move |cx| {
                 Spinbox::custom(
@@ -370,7 +370,7 @@ where
     L: Lens<Target = T>,
     T: Timelike + Data + Copy,
 {
-    pub fn new(cx: &mut Context, lens: L) -> Handle<Self> {
+    pub fn new(cx: &mut Context, lens: L) -> Handle<'_, Self> {
         Self {
             lens,
             p: PhantomData,

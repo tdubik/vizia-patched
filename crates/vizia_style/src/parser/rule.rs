@@ -27,7 +27,7 @@ impl<'a, 'o, 'b, 'i> TopLevelRuleParser<'a, 'o, 'i> {
         TopLevelRuleParser { default_namespace: None, options, state: State::Start }
     }
 
-    fn nested<'x: 'b>(&'x mut self) -> NestedRuleParser<'_, 'o, 'i> {
+    fn nested<'x: 'b>(&'x mut self) -> NestedRuleParser<'x, 'o, 'i> {
         NestedRuleParser { default_namespace: &mut self.default_namespace, options: self.options }
     }
 }

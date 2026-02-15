@@ -101,7 +101,7 @@ where
     ///         println!("Slider on_changing: {}", value);
     ///     });
     /// ```
-    pub fn new(cx: &mut Context, lens: L) -> Handle<Self> {
+    pub fn new(cx: &mut Context, lens: L) -> Handle<'_, Self> {
         Self {
             lens,
             is_dragging: false,
@@ -191,7 +191,7 @@ where
         .navigable(true)
     }
 
-    pub fn custom<F>(cx: &mut Context, lens: L, content: F) -> Handle<Self>
+    pub fn custom<F>(cx: &mut Context, lens: L, content: F) -> Handle<'_, Self>
     where
         F: FnOnce(&mut Context),
     {
@@ -523,7 +523,7 @@ pub struct NamedSlider {
 }
 
 impl NamedSlider {
-    pub fn new<L, T>(cx: &mut Context, lens: L, name: impl Res<T>) -> Handle<Self>
+    pub fn new<L, T>(cx: &mut Context, lens: L, name: impl Res<T>) -> Handle<'_, Self>
     where
         L: Lens<Target = f32>,
         T: ToString,

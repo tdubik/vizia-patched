@@ -24,7 +24,7 @@ impl VirtualList {
         list: L,
         height: f32,
         item: impl Fn(&mut Context, usize, Index<L, T>) -> Handle<V> + 'static,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         L: Lens,
         <L as Lens>::Target: std::ops::Deref<Target = [T]>,

@@ -104,7 +104,7 @@ impl Switch {
     /// #
     /// Switch::new(cx, AppData::value);
     /// ```
-    pub fn new(cx: &mut Context, checked: impl Lens<Target = bool>) -> Handle<Self> {
+    pub fn new(cx: &mut Context, checked: impl Lens<Target = bool>) -> Handle<'_, Self> {
         Self { on_toggle: None }
             .build(cx, |cx| {
                 Element::new(cx)

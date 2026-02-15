@@ -143,7 +143,7 @@ impl ScrollView<Wrapper<scroll_data_derived_lenses::root>> {
         scroll_x: bool,
         scroll_y: bool,
         content: F,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         F: 'static + FnOnce(&mut Context),
     {
@@ -176,7 +176,7 @@ impl<L: Lens<Target = ScrollData>> ScrollView<L> {
         scroll_y: bool,
         data: L,
         content: F,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         F: 'static + FnOnce(&mut Context),
     {
@@ -295,7 +295,7 @@ impl<'a, L: Lens> Handle<'a, ScrollView<L>> {
 struct ScrollContent {}
 
 impl ScrollContent {
-    pub fn new(cx: &mut Context, content: impl FnOnce(&mut Context)) -> Handle<Self> {
+    pub fn new(cx: &mut Context, content: impl FnOnce(&mut Context)) -> Handle<'_, Self> {
         Self {}.build(cx, content).class("scroll_content")
     }
 }

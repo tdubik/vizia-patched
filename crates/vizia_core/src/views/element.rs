@@ -108,7 +108,7 @@ impl Element {
     /// #
     /// Element::new(cx);
     /// ```
-    pub fn new(cx: &mut Context) -> Handle<Self> {
+    pub fn new(cx: &mut Context) -> Handle<'_, Self> {
         Self {}.build(cx, |_| {})
     }
 }

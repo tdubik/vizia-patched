@@ -3,7 +3,7 @@ use crate::{modifiers::TooltipModel, prelude::*};
 pub struct Tooltip {}
 
 impl Tooltip {
-    pub fn new(cx: &mut Context, content: impl FnOnce(&mut Context)) -> Handle<Self> {
+    pub fn new(cx: &mut Context, content: impl FnOnce(&mut Context)) -> Handle<'_, Self> {
         Self {}
             .build(cx, |cx| (content)(cx))
             .position_type(PositionType::SelfDirected)

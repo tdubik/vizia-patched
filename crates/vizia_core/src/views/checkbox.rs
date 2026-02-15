@@ -135,7 +135,7 @@ impl Checkbox {
     /// #
     /// Checkbox::new(cx, AppData::value);
     /// ```
-    pub fn new(cx: &mut Context, checked: impl Lens<Target = bool>) -> Handle<Self> {
+    pub fn new(cx: &mut Context, checked: impl Lens<Target = bool>) -> Handle<'_, Self> {
         Self { on_toggle: None }
             .build(cx, |_| {})
             .text(checked.map(|flag| if *flag { ICON_CHECK } else { "" }))
@@ -150,7 +150,7 @@ impl Checkbox {
         cx: &mut Context,
         checked: impl Lens<Target = bool>,
         intermediate: impl Lens<Target = bool>,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self { on_toggle: None }
             .build(cx, |_| {})
             .bind(checked, move |handle, c| {

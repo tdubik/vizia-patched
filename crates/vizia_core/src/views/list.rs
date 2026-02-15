@@ -20,7 +20,7 @@ where
     <L as Lens>::Target: std::ops::Deref<Target = [T]>,
 {
     /// Creates a new List view with a binding to the given lens and a template for constructing the list items
-    pub fn new<F>(cx: &mut Context, lens: L, item: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, lens: L, item: F) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut Context, usize, Index<L, T>),
     {

@@ -171,7 +171,7 @@ impl Clone for Localized {
 }
 
 impl Localized {
-    fn get_args(&self, cx: &EventContext) -> FluentArgs {
+    fn get_args(&self, cx: &EventContext) -> FluentArgs<'_> {
         let mut res = FluentArgs::new();
         for (name, arg) in &self.args {
             res.set(name.to_owned(), arg.get_val(cx));
@@ -179,7 +179,7 @@ impl Localized {
         res
     }
 
-    fn get_args2(&self, cx: &Context) -> FluentArgs {
+    fn get_args2(&self, cx: &Context) -> FluentArgs<'_> {
         let mut res = FluentArgs::new();
         for (name, arg) in &self.args {
             res.set(name.to_owned(), arg.get_val2(cx));

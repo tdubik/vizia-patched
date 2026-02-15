@@ -91,7 +91,7 @@ impl ProgressBar {
     /// # AppData::default().build(cx);
     /// ProgressBar::new(cx, AppData::value, Orientation::Horizontal);
     /// ```
-    pub fn new<L>(cx: &mut Context, lens: L, orientation: Orientation) -> Handle<Self>
+    pub fn new<L>(cx: &mut Context, lens: L, orientation: Orientation) -> Handle<'_, Self>
     where
         L: Lens<Target = f32>,
     {
@@ -102,7 +102,7 @@ impl ProgressBar {
     }
 
     /// Creates a new horizontal progress bar bound to the value targeted by the lens.
-    pub fn horizontal<L>(cx: &mut Context, lens: L) -> Handle<Self>
+    pub fn horizontal<L>(cx: &mut Context, lens: L) -> Handle<'_, Self>
     where
         L: Lens<Target = f32>,
     {
@@ -113,7 +113,7 @@ impl ProgressBar {
     }
 
     /// Creates a new vertical progress bar bound to the value targeted by the lens.
-    pub fn vertical<L>(cx: &mut Context, lens: L) -> Handle<Self>
+    pub fn vertical<L>(cx: &mut Context, lens: L) -> Handle<'_, Self>
     where
         L: Lens<Target = f32>,
     {

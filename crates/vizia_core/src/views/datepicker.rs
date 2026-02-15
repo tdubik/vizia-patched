@@ -110,7 +110,7 @@ impl Datepicker {
         }
     }
 
-    pub fn new<L, D>(cx: &mut Context, lens: L) -> Handle<Self>
+    pub fn new<L, D>(cx: &mut Context, lens: L) -> Handle<'_, Self>
     where
         L: Lens<Target = D>,
         D: Datelike + Data,

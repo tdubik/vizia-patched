@@ -6,7 +6,7 @@ pub struct MenuBar {
 }
 
 impl MenuBar {
-    pub fn new(cx: &mut Context, content: impl Fn(&mut Context)) -> Handle<Self> {
+    pub fn new(cx: &mut Context, content: impl Fn(&mut Context)) -> Handle<'_, Self> {
         Self { is_open: false }
             .build(cx, |cx| {
                 cx.add_listener(move |menu_bar: &mut Self, cx, event| {
@@ -79,7 +79,7 @@ impl Submenu {
         cx: &mut Context,
         content: impl Fn(&mut Context) -> Handle<V> + 'static,
         menu: impl Fn(&mut Context) + 'static,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         let handle = Self { is_open: false, open_on_hover: false }
             .build(cx, |cx| {
                 cx.add_listener(move |menu_button: &mut Self, cx, event| {
@@ -206,7 +206,7 @@ impl MenuButton {
         cx: &mut Context,
         action: impl Fn(&mut EventContext) + Send + Sync + 'static,
         content: impl Fn(&mut Context) -> Handle<V> + 'static,
-    ) -> Handle<Self> {
+    ) -> Handle<'_, Self> {
         Self {}
             .build(cx, |cx| {
                 (content)(cx).hoverable(false);
@@ -248,7 +248,7 @@ impl<L> MenuPopup<L>
 where
     L: Lens<Target = bool>,
 {
-    pub fn new<F>(cx: &mut Context, lens: L, _capture_focus: bool, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, lens: L, _capture_focus: bool, content: F) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut Context),
     {
@@ -325,7 +325,7 @@ where
 pub struct MenuDivider {}
 
 impl MenuDivider {
-    pub fn new(cx: &mut Context) -> Handle<Self> {
+    pub fn new(cx: &mut Context) -> Handle<'_, Self> {
         Self {}.build(cx, |cx| {
             Element::new(cx).class("line");
         })

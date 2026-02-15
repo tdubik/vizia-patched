@@ -3,6 +3,7 @@ use crate::{icons::ICON_STAR_FILLED, prelude::*};
 #[derive(Lens)]
 pub struct Rating {
     rating: u32,
+    #[allow(dead_code)]
     max_rating: u32,
     on_change: Option<Box<dyn Fn(&mut EventContext, u32)>>,
 }
@@ -15,7 +16,11 @@ pub(crate) enum RatingEvent {
 }
 
 impl Rating {
-    pub fn new(cx: &mut Context, max_rating: u32, lens: impl Lens<Target = u32>) -> Handle<Self> {
+    pub fn new(
+        cx: &mut Context,
+        max_rating: u32,
+        lens: impl Lens<Target = u32>,
+    ) -> Handle<'_, Self> {
         Self { rating: lens.get(cx), max_rating, on_change: None }
             .build(cx, |cx| {
                 for i in 1..max_rating + 1 {

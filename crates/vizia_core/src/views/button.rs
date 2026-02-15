@@ -72,7 +72,7 @@ impl Button {
     /// #
     /// Button::new(cx, |_| {}, |cx| Label::new(cx, "Text"));
     /// ```
-    pub fn new<A, C, V>(cx: &mut Context, action: A, content: C) -> Handle<Self>
+    pub fn new<A, C, V>(cx: &mut Context, action: A, content: C) -> Handle<'_, Self>
     where
         A: 'static + Fn(&mut EventContext),
         C: FnOnce(&mut Context) -> Handle<V>,

@@ -14,7 +14,7 @@ pub enum NotificationEvent {
 }
 
 impl Notification {
-    pub fn new(cx: &mut Context, header: String, content: Option<String>) -> Handle<Self> {
+    pub fn new(cx: &mut Context, header: String, content: Option<String>) -> Handle<'_, Self> {
         Self { container_open: false }
             .build(cx, move |cx| {
                 let some_text = content.is_some();

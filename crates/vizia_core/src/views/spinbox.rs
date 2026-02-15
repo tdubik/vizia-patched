@@ -35,7 +35,7 @@ impl Spinbox {
         lens: L,
         kind: SpinboxKind,
         icons: SpinboxIcons,
-    ) -> Handle<Spinbox>
+    ) -> Handle<'_, Spinbox>
     where
         <L as Lens>::Target: Data + ToStringLocalized,
     {
@@ -47,7 +47,7 @@ impl Spinbox {
         content: F,
         kind: SpinboxKind,
         icons: SpinboxIcons,
-    ) -> Handle<Spinbox>
+    ) -> Handle<'_, Spinbox>
     where
         F: Fn(&mut Context) -> Handle<V>,
         V: 'static + View,

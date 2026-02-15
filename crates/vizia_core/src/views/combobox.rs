@@ -40,7 +40,7 @@ where
     T: 'static + Data + ToString,
     L2: Copy + Lens<Target = usize>,
 {
-    pub fn new(cx: &mut Context, list_lens: L1, selected: L2) -> Handle<Self> {
+    pub fn new(cx: &mut Context, list_lens: L1, selected: L2) -> Handle<'_, Self> {
         Self {
             filter_text: String::from(""),
             on_select: None,
@@ -351,7 +351,7 @@ impl ComboPopup {
         lens: L,
         capture_focus: bool,
         content: F,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut Context),
     {

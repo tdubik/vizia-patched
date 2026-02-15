@@ -13,7 +13,7 @@ pub struct TabView {
 }
 
 impl TabView {
-    pub fn new<L, T, F>(cx: &mut Context, lens: L, content: F) -> Handle<Self>
+    pub fn new<L, T, F>(cx: &mut Context, lens: L, content: F) -> Handle<'_, Self>
     where
         L: Lens,
         <L as Lens>::Target: std::ops::Deref<Target = [T]>,
@@ -110,7 +110,7 @@ pub struct TabHeader {
 }
 
 impl TabHeader {
-    pub fn new<F>(cx: &mut Context, index: usize, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, index: usize, content: F) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut Context),
     {

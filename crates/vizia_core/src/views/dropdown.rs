@@ -138,7 +138,7 @@ impl Dropdown {
     /// #
     /// Dropdown::new(cx, |cx| Label::new(cx, "Text"), |_| {});
     /// ```
-    pub fn new<F, L, V>(cx: &mut Context, label: L, content: F) -> Handle<Self>
+    pub fn new<F, L, V>(cx: &mut Context, label: L, content: F) -> Handle<'_, Self>
     where
         L: 'static + Fn(&mut Context) -> Handle<V>,
         F: 'static + Fn(&mut Context),

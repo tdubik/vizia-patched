@@ -25,7 +25,7 @@ impl<L1: Lens<Target = f32>> Scrollbar<L1> {
         ratio: L2,
         orientation: Orientation,
         callback: F,
-    ) -> Handle<Self>
+    ) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut EventContext, f32),
     {

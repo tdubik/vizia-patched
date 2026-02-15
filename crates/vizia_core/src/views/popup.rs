@@ -43,7 +43,7 @@ impl<L> Popup<L>
 where
     L: Lens<Target = bool>,
 {
-    pub fn new<F>(cx: &mut Context, lens: L, capture_focus: bool, content: F) -> Handle<Self>
+    pub fn new<F>(cx: &mut Context, lens: L, capture_focus: bool, content: F) -> Handle<'_, Self>
     where
         F: 'static + Fn(&mut Context),
     {

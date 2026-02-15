@@ -115,7 +115,7 @@ pub trait View: 'static + Sized {
     /// }
     /// # impl View for CustomView {}
     /// ```
-    fn build<F>(self, cx: &mut Context, content: F) -> Handle<Self>
+    fn build<F>(self, cx: &mut Context, content: F) -> Handle<'_, Self>
     where
         F: FnOnce(&mut Context),
     {
