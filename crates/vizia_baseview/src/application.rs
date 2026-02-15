@@ -240,7 +240,11 @@ impl ApplicationRunner {
         self.should_redraw = false;
     }
 
-    pub fn handle_event(&mut self, event: baseview::Event, should_quit: &mut bool) {
+    pub fn handle_event(
+        &mut self,
+        event: baseview::Event,
+        should_quit: &mut bool,
+    ) -> baseview::EventStatus {
         let mut cx = BackendContext::new(&mut self.context);
 
         if requests_exit(&event) {
@@ -258,6 +262,8 @@ impl ApplicationRunner {
             cx.modifiers()
                 .set(Modifiers::ALT, modifiers.contains(vizia_input::KeyboardModifiers::ALT));
         };
+
+        let mut event_status = baseview::EventStatus::Ignored;
 
         match event {
             baseview::Event::Mouse(event) => match event {
@@ -322,7 +328,51 @@ impl ApplicationRunner {
                     cx.emit_origin(WindowEvent::MouseLeave);
                 }
 
-                _ => {}
+                baseview::MouseEvent::DragEntered { position, modifiers, data } => {
+                    update_modifiers(modifiers);
+                    let physical_posx = position.x * self.window_scale_factor;
+                    let physical_posy = position.y * self.window_scale_factor;
+                    let cursorx = (physical_posx) as f32;
+                    let cursory = (physical_posy) as f32;
+                    cx.emit_origin(WindowEvent::MouseMove(cursorx, cursory));
+                    // Accept file drops so the OS allows the drag to continue.
+                    if matches!(data, baseview::DropData::Files(_)) {
+                        event_status =
+                            baseview::EventStatus::AcceptDrop(baseview::DropEffect::Copy);
+                    }
+                }
+
+                baseview::MouseEvent::DragMoved { position, modifiers, data } => {
+                    update_modifiers(modifiers);
+                    let physical_posx = position.x * self.window_scale_factor;
+                    let physical_posy = position.y * self.window_scale_factor;
+                    let cursorx = (physical_posx) as f32;
+                    let cursory = (physical_posy) as f32;
+                    cx.emit_origin(WindowEvent::MouseMove(cursorx, cursory));
+                    if matches!(data, baseview::DropData::Files(_)) {
+                        event_status =
+                            baseview::EventStatus::AcceptDrop(baseview::DropEffect::Copy);
+                    }
+                }
+
+                baseview::MouseEvent::DragLeft => {}
+
+                baseview::MouseEvent::DragDropped { position, modifiers, data } => {
+                    update_modifiers(modifiers);
+                    let physical_posx = position.x * self.window_scale_factor;
+                    let physical_posy = position.y * self.window_scale_factor;
+                    let cursorx = (physical_posx) as f32;
+                    let cursory = (physical_posy) as f32;
+                    cx.emit_origin(WindowEvent::MouseMove(cursorx, cursory));
+
+                    if let baseview::DropData::Files(files) = data {
+                        for file in files {
+                            cx.emit_origin(WindowEvent::Drop(DropData::File(file)));
+                        }
+                        event_status =
+                            baseview::EventStatus::AcceptDrop(baseview::DropEffect::Copy);
+                    }
+                }
             },
             baseview::Event::Keyboard(event) => {
                 let (s, pressed) = match event.state {
@@ -409,6 +459,8 @@ impl ApplicationRunner {
                 _ => {}
             },
         }
+
+        event_status
     }
 
     pub fn handle_idle(&mut self, on_idle: &Option<Box<dyn Fn(&mut Context) + Send>>) {
