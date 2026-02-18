@@ -185,6 +185,9 @@ fn internal_state_updates(context: &mut Context, window_event: &WindowEvent, met
     match window_event {
         WindowEvent::Drop(drop_data) => {
             context.drop_data = Some(drop_data.clone());
+            // Route the Drop event to the hovered entity so views can handle it,
+            // matching the routing behavior of MouseDown and other mouse events.
+            mutate_direct_or_up(meta, context.captured, context.hovered, true);
         }
 
         WindowEvent::MouseMove(x, y) => {
